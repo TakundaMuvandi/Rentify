@@ -1,0 +1,95 @@
+<% layout('layouts/boilerplate') %>
+   <%# Multipart encoding allows the form to send property images. %>
+   <div class="row">
+     
+       <div class="col-6 offset-3">
+          <h3>Create New Property</h3>
+             <%# Submit all listing fields and images to the create route. %>
+             <form action="/properties" method="POST" enctype="multipart/form-data" novalidate class="validated-form">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <%# Basic title field. %>
+        <div class="mb-3">
+            <label class="form-lable" for="title">Title</label>
+            <input class="form-control" type="text" id="title" name="property[title]" required>
+       <div class="valid-feedback">
+        Looks good!
+       </div>
+        </div>
+        <%# Required location field used for search and map embeds. %>
+        <div class="mb-3">
+            <label class="form-label" for="location">Location</label>
+            <input class="form-control" type="text" id="location" name="property[location]" required>
+       <div class="valid-feedback">
+        Looks good!
+       </div>
+        </div>
+        <%# Optional image uploads are compressed before storage. %>
+        <div class="mb-3">
+            <label class="form-label" for="images">Property Images</label>
+            <input class="form-control" type="file" id="images" name="images" accept="image/*" multiple>
+            <div class="form-text">Choose up to 8 images. Large photos are optimized before upload so they work on the live site.</div>
+       <div class="valid-feedback">
+        Looks good!
+       </div>   
+        </div>
+        <%# Controlled property type selector. %>
+        <div class="mb-3">
+            <label class="form-label" for="propertyType">Property Type</label>
+            <select class="form-select" id="propertyType" name="property[propertyType]" required>
+                <option value="Apartment" selected>Apartment</option>
+                <option value="House">House</option>
+                <option value="Studio">Studio</option>
+                <option value="Condo">Condo</option>
+                <option value="Room">Room</option>
+            </select>
+            <div class="valid-feedback">
+        Looks good!
+       </div>
+        </div>
+        <%# Controlled availability status selector. %>
+        <div class="mb-3">
+            <label class="form-label" for="status">Availability Status</label>
+            <select class="form-select" id="status" name="property[status]" required>
+                <option value="Available" selected>Available</option>
+                <option value="Reserved">Reserved</option>
+                <option value="Occupied">Occupied</option>
+            </select>
+            <div class="valid-feedback">
+        Looks good!
+       </div>
+        </div>
+        <%# Monthly price input. %>
+        <div class="mb-3">
+            <label class="form-label" for="price">Price</label>
+            <div class="input-group mb-3">
+            <span class="input-group-text">$</span>
+            <input type="text" class="form-control"  id="price" name="property[price]" placeholder="0.00" required>
+            <span class="input-group-text">/month</span>
+            </div>
+             <div class="valid-feedback">
+        Looks good!
+       </div>
+        </div>
+        <%# Main listing description textarea. %>
+        <div class="mb-3">
+            <label class="form-label" for="description">Description</label>
+            <textarea class="form-control" id="description" name="property[description]" required></textarea>
+            <div class="valid-feedback">
+        Looks good!
+       </div>
+        </div>
+
+         <%# Submit the new listing. %>
+         <div class="mb-3">
+        <button type="submit" class="btn btn-success">Create Property</button>
+        </div>
+    </form>
+    <%# Return to the property index without saving. %>
+    <div class="mb-3">
+        <a href="/properties" class="btn btn-outline-secondary">Back to All Properties</a>
+    </div>
+
+       </div>
+   </div>
+
+ 

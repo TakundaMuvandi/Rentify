@@ -1,0 +1,587 @@
+/* Apply the app-wide page background. */
+body {
+    background: #f6f7fb;
+}
+
+/* Keep the page footer below short pages. */
+main.container {
+    flex: 1 0 auto;
+}
+
+/* Flash notifications */
+.flash-message {
+    margin-top: 1rem;
+    border: 0;
+    border-left: 5px solid;
+    border-radius: 8px;
+    box-shadow: 0 0.75rem 1.5rem rgba(33, 37, 41, 0.08);
+}
+
+/* Align the icon and message content inside each flash alert. */
+.flash-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding-right: 1.25rem;
+}
+
+/* Style the circular status icon used by flash alerts. */
+.flash-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+/* Success flash color treatment. */
+.flash-success {
+    background: #eefaf3;
+    border-left-color: #198754;
+    color: #0f5132;
+}
+
+/* Success flash icon treatment. */
+.flash-success .flash-icon {
+    background: #198754;
+    color: #ffffff;
+}
+
+/* Error flash color treatment. */
+.flash-error {
+    background: #fff2f2;
+    border-left-color: #dc3545;
+    color: #842029;
+}
+
+/* Error flash icon treatment. */
+.flash-error .flash-icon {
+    background: #dc3545;
+    color: #ffffff;
+}
+
+/* Login and registration */
+.auth-page {
+    display: flex;
+    align-items: center;
+    min-height: calc(100vh - 130px);
+}
+
+/* Two-column authentication card shared by login and register pages. */
+.auth-card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(420px, 1.1fr);
+    width: 100%;
+    max-width: 1050px;
+    min-height: 650px;
+    margin: 0 auto;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid rgba(33, 37, 41, 0.08);
+    border-radius: 20px;
+    box-shadow: 0 1.5rem 4rem rgba(26, 50, 91, 0.13);
+}
+
+/* Left-side promotional panel for authentication screens. */
+.auth-promo {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 3.5rem;
+    overflow: hidden;
+    color: #ffffff;
+    background:
+        linear-gradient(145deg, rgba(7, 35, 75, 0.96), rgba(13, 110, 253, 0.82)),
+        url('/images/auth-houses.jpg') center / cover;
+}
+
+/* Registration page uses a green-tinted promotional panel. */
+.auth-promo-register {
+    background:
+        linear-gradient(145deg, rgba(10, 52, 88, 0.96), rgba(25, 135, 84, 0.82)),
+        url('/images/auth-houses.jpg') center / cover;
+}
+
+/* Decorative light shapes inside the promotional panel. */
+.auth-promo::before,
+.auth-promo::after {
+    position: absolute;
+    content: "";
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Large decorative circle position. */
+.auth-promo::before {
+    top: -90px;
+    right: -100px;
+    width: 300px;
+    height: 300px;
+}
+
+/* Small decorative circle position. */
+.auth-promo::after {
+    top: 135px;
+    right: 45px;
+    width: 90px;
+    height: 90px;
+}
+
+/* Keep promotional content above the decorative overlays. */
+.auth-promo-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Position the Rentify brand inside authentication panels. */
+.auth-brand {
+    position: absolute;
+    bottom: 510px;
+    left: 0;
+    color: #ffffff;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+}
+
+/* Preserve brand color on hover. */
+.auth-brand:hover {
+    color: #ffffff;
+}
+
+/* Small uppercase label used across auth screens. */
+.auth-eyebrow {
+    display: block;
+    margin-bottom: 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+/* Hero heading inside auth promotional panels. */
+.auth-promo h1 {
+    max-width: 430px;
+    margin-bottom: 1rem;
+    font-size: clamp(2.1rem, 4vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+}
+
+/* Supporting copy inside auth promotional panels. */
+.auth-promo p {
+    max-width: 430px;
+    margin-bottom: 2rem;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+/* Stack authentication benefits vertically. */
+.auth-benefits {
+    display: grid;
+    gap: 0.9rem;
+}
+
+/* Align a single benefit item with its icon. */
+.auth-benefit {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* Circular icon treatment for benefit checkmarks. */
+.auth-benefit-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 50%;
+    font-size: 0.75rem;
+}
+
+/* Right-side form panel on authentication pages. */
+.auth-form-panel {
+    display: flex;
+    align-items: center;
+    padding: 3.5rem clamp(2rem, 6vw, 5rem);
+}
+
+/* Keep the auth form readable on wide layouts. */
+.auth-form-wrap {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+}
+
+/* Primary heading inside auth forms. */
+.auth-title {
+    margin-bottom: 0.5rem;
+    color: #172033;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+/* Supporting text under auth headings. */
+.auth-subtitle {
+    margin-bottom: 2rem;
+    color: #6c757d;
+}
+
+/* Shared input treatment for auth forms. */
+.auth-input {
+    min-height: 52px;
+    padding-right: 1rem;
+    padding-left: 1rem;
+    background: #f8f9fc;
+    border: 1px solid #dfe3eb;
+    border-radius: 10px;
+}
+
+/* Focus state for auth inputs. */
+.auth-input:focus {
+    background: #ffffff;
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.22rem rgba(13, 110, 253, 0.12);
+}
+
+/* Small helper text beside auth labels. */
+.auth-field-hint {
+    margin-bottom: 0.5rem;
+    color: #8a919c;
+    font-size: 0.78rem;
+}
+
+/* Full-width auth submit button. */
+.auth-submit {
+    width: 100%;
+    min-height: 52px;
+    border-radius: 10px;
+    font-weight: 700;
+    box-shadow: 0 0.7rem 1.4rem rgba(13, 110, 253, 0.2);
+}
+
+/* Account switching prompt below auth forms. */
+.auth-switch {
+    margin: 1.75rem 0 0.9rem;
+    color: #6c757d;
+    text-align: center;
+}
+
+/* Link treatment for auth switch and back links. */
+.auth-switch a,
+.auth-back-link {
+    color: #0d6efd;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Hover treatment for auth links. */
+.auth-switch a:hover,
+.auth-back-link:hover {
+    text-decoration: underline;
+}
+
+/* Back-to-home link below auth forms. */
+.auth-back-link {
+    display: block;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* Collapse authentication cards to one column on tablets. */
+@media (max-width: 991.98px) {
+    .auth-card {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+    }
+
+    .auth-promo {
+        min-height: 320px;
+        padding: 2.5rem;
+    }
+
+    .auth-brand {
+        position: static;
+        display: inline-block;
+        margin-bottom: 2.5rem;
+    }
+
+    .auth-benefits {
+        display: none;
+    }
+
+    .auth-promo p {
+        margin-bottom: 0;
+    }
+}
+
+/* Tighten authentication spacing on phones. */
+@media (max-width: 575.98px) {
+    .auth-page {
+        align-items: flex-start;
+        padding-top: 1rem !important;
+    }
+
+    .auth-card {
+        border-radius: 14px;
+    }
+
+    .auth-promo {
+        min-height: 275px;
+        padding: 2rem 1.5rem;
+    }
+
+    .auth-promo h1 {
+        font-size: 2rem;
+    }
+
+    .auth-promo p {
+        font-size: 0.95rem;
+        line-height: 1.55;
+    }
+
+    .auth-form-panel {
+        padding: 2.5rem 1.5rem;
+    }
+}
+
+/* Shared page panels and property cards */
+.properties-header,
+.profile-header,
+.filter-panel,
+.empty-state {
+    background: #ffffff;
+    border: 1px solid rgba(33, 37, 41, 0.08);
+    border-radius: 8px;
+}
+
+.property-card {
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+/* Lift property cards slightly on hover. */
+.property-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 1rem 2rem rgba(33, 37, 41, 0.12) !important;
+}
+
+/* Provide a neutral backdrop behind property images. */
+.property-image-link {
+    display: block;
+    background: #e9ecef;
+}
+
+/* Keep property card thumbnails consistent. */
+.property-card-image {
+    height: 230px;
+    object-fit: cover;
+}
+
+/* Prevent price badges from wrapping awkwardly. */
+.property-price {
+    white-space: nowrap;
+    border: 1px solid rgba(33, 37, 41, 0.08);
+}
+
+/* Shared border treatment for property metadata badges. */
+.property-meta {
+    border: 1px solid rgba(33, 37, 41, 0.08);
+}
+
+/* Clustered map panel on the property index page. */
+.property-cluster-map-panel {
+    padding: 1.25rem;
+    background: #ffffff;
+    border: 1px solid rgba(33, 37, 41, 0.08);
+    border-radius: 8px;
+}
+
+/* Keep the clustered map stable across desktop and mobile layouts. */
+.property-cluster-map {
+    width: 100%;
+    height: clamp(320px, 48vh, 520px);
+    overflow: hidden;
+    border: 1px solid rgba(33, 37, 41, 0.08);
+    border-radius: 8px;
+    background: #e9ecef;
+}
+
+/* Stack marker popup details cleanly. */
+.property-cluster-map .leaflet-popup-content {
+    display: grid;
+    gap: 0.25rem;
+    min-width: 150px;
+}
+
+/* Keep marker popup links visually consistent with the app. */
+.property-cluster-map .leaflet-popup-content a {
+    color: #0d6efd;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Property detail layout */
+.property-show-header {
+    border-bottom: 1px solid rgba(33, 37, 41, 0.08);
+    padding-bottom: 1rem;
+}
+
+/* Highlight the monthly price on the detail page. */
+.show-price-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #0d6efd;
+    border: 1px solid rgba(13, 110, 253, 0.18);
+    font-weight: 700;
+}
+
+/* Main image dimensions for property detail pages. */
+.show-property-image {
+    width: 100%;
+    height: min(58vh, 520px);
+    min-height: 320px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Frame the property gallery carousel. */
+.property-gallery {
+    overflow: hidden;
+    border-radius: 8px;
+    background: #e9ecef;
+}
+
+/* Thumbnail dimensions on the edit form. */
+.property-edit-thumbnail {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+}
+
+/* Responsive map container on the property detail page. */
+.property-map {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 8px;
+    border: 1px solid rgba(33, 37, 41, 0.08);
+    background: #e9ecef;
+}
+
+/* Let embedded maps fill their container. */
+.property-map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Viewing request controls */
+.request-status-select {
+    max-width: 180px;
+}
+
+/* Shared white panel treatment on profile and detail pages. */
+.show-panel {
+    background: #ffffff;
+    border: 1px solid rgba(33, 37, 41, 0.08);
+    border-radius: 8px;
+}
+
+/* Keep the detail sidebar visible on large screens. */
+.show-sidebar {
+    top: 5rem;
+}
+
+/* Two-column detail row used in sidebars and summaries. */
+.show-detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(33, 37, 41, 0.08);
+}
+
+/* Remove the final border from detail row groups. */
+.show-detail-row:last-of-type {
+    border-bottom: 0;
+}
+
+/* Interactive review rating and read-only review stars */
+.star-rating {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 0.25rem;
+}
+
+/* Hide radio inputs while keeping labels interactive. */
+.star-rating input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Visual star labels for interactive rating. */
+.star-rating label {
+    color: #ced4da;
+    cursor: pointer;
+    font-size: 2rem;
+    line-height: 1;
+    transition: color 140ms ease, transform 140ms ease;
+}
+
+/* Highlight hovered and selected stars. */
+.star-rating label:hover,
+.star-rating label:hover ~ label,
+.star-rating input:checked ~ label {
+    color: #f5b301;
+}
+
+/* Lift hovered stars slightly. */
+.star-rating label:hover {
+    transform: translateY(-1px);
+}
+
+/* Read-only star row for existing reviews. */
+.review-stars {
+    color: #ced4da;
+    font-size: 1.1rem;
+    letter-spacing: 0;
+    line-height: 1;
+}
+
+/* Filled star color for existing reviews. */
+.review-stars .filled {
+    color: #f5b301;
+}
+
+/* Review author and metadata text. */
+.review-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    color: #8a919c;
+    font-size: 0.72rem;
+    line-height: 1.2;
+    vertical-align: sub;
+}

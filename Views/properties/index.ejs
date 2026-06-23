@@ -1,0 +1,125 @@
+<% layout('layouts/boilerplate') %>
+
+<%# Render a clustered map for properties with known city/state coordinates. %>
+<% if (mapProperties.length) { %>
+    <section class="property-cluster-map-panel my-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h2 class="h5 fw-bold mb-0">Property Map</h2>
+            <span class="badge bg-light text-dark property-price"><%= mapProperties.length %> mapped</span>
+        </div>
+        <div id="propertyClusterMap" class="property-cluster-map"></div>
+        <script id="property-map-data" type="application/json"><%- JSON.stringify(mapProperties).replace(/</g, '\\u003c') %></script>
+    </section>
+<% } %>
+
+<%# Search controls preserve their submitted values through the `filters` object. %>
+<section class="properties-header my-4 p-4 p-md-5 rounded">
+    <div class="row align-items-center g-3">
+        <div class="col-lg-8">
+            <p class="text-uppercase fw-bold text-primary small mb-2">Available rentals</p>
+            <h1 class="display-6 fw-bold mb-2">Explore Properties</h1>
+            <p class="lead text-muted mb-0">
+                Compare homes by location, price, and details before choosing the place that fits you best.
+            </p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <a class="btn btn-primary btn-lg" href="/properties/new">Add Property</a>
+        </div>
+    </div>
+</section>
+
+<section class="filter-panel mb-4 p-4">
+    <%# Submit filters as query string values for shareable search results. %>
+    <form action="/properties" method="GET">
+        <div class="row g-3 align-items-end">
+            <div class="col-lg-4">
+                <label class="form-label" for="q">Search</label>
+                <input class="form-control" type="search" id="q" name="q" value="<%= filters.q %>" placeholder="Title, description, or city">
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <label class="form-label" for="location">Location</label>
+                <input class="form-control" type="text" id="location" name="location" value="<%= filters.location %>" placeholder="City or state">
+            </div>
+            <div class="col-6 col-lg-2">
+                <label class="form-label" for="minPrice">Min Price</label>
+                <input class="form-control" type="number" id="minPrice" name="minPrice" value="<%= filters.minPrice %>" min="0" placeholder="0">
+            </div>
+            <div class="col-6 col-lg-2">
+                <label class="form-label" for="maxPrice">Max Price</label>
+                <input class="form-control" type="number" id="maxPrice" name="maxPrice" value="<%= filters.maxPrice %>" min="0" placeholder="5000">
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <label class="form-label" for="propertyType">Property Type</label>
+                <select class="form-select" id="propertyType" name="propertyType">
+                    <option value="">Any type</option>
+                    <%# Render model-backed property type choices. %>
+                    <% for (let type of propertyTypes) { %>
+                        <option value="<%= type %>" <%= filters.propertyType === type ? 'selected' : '' %>><%= type %></option>
+                    <% } %>
+                </select>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <label class="form-label" for="status">Availability</label>
+                <select class="form-select" id="status" name="status">
+                    <option value="">Any status</option>
+                    <%# Render model-backed availability choices. %>
+                    <% for (let status of availabilityStatuses) { %>
+                        <option value="<%= status %>" <%= filters.status === status ? 'selected' : '' %>><%= status %></option>
+                    <% } %>
+                </select>
+            </div>
+            <div class="col-md-6 col-lg-3 d-grid">
+                <button class="btn btn-primary" type="submit">Apply Filters</button>
+            </div>
+            <div class="col-md-6 col-lg-3 d-grid">
+                <a class="btn btn-outline-secondary" href="/properties">Clear</a>
+            </div>
+        </div>
+    </form>
+</section>
+
+<%# Render responsive property cards or a clear empty state for unmatched filters. %>
+<% if (properties.length) { %>
+    <%# Summarize the result count above the responsive card grid. %>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 fw-bold mb-0"><%= properties.length %> matching <%= properties.length === 1 ? 'property' : 'properties' %></h2>
+    </div>
+    <section class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 pb-5">
+        <%# Render each property card with a safe fallback image. %>
+        <% for (let property of properties) { %>
+            <% const coverSource = property.images && property.images.length ? property.images[0] : { url: property.image || '/images/house.jpg', filename: property.imagePublicId }; %>
+            <% const coverImage = cloudinaryThumbnail(coverSource, 640, 460); %>
+            <div class="col">
+                <article class="card property-card h-100 border-0 shadow-sm">
+                    <a class="property-image-link" href="/properties/<%= property._id %>">
+                        <img class="card-img-top property-card-image" src="<%= coverImage %>" alt="<%= property.title %>">
+                    </a>
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between gap-3 mb-2">
+                            <h2 class="h5 card-title mb-0"><%= property.title %></h2>
+                            <span class="badge bg-light text-dark property-price">$<%= property.price %>/mo</span>
+                        </div>
+                        <p class="text-muted small mb-3"><%= property.location %></p>
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <span class="badge bg-light text-dark property-meta"><%= property.propertyType || 'Apartment' %></span>
+                            <span class="badge <%= (property.status || (property.available === false ? 'Occupied' : 'Available')) === 'Available' ? 'bg-success' : 'bg-secondary' %>">
+                                <%= property.status || (property.available === false ? 'Occupied' : 'Available') %>
+                            </span>
+                        </div>
+                        <p class="card-text text-secondary flex-grow-1">
+                            <%= property.description && property.description.length > 120 ? property.description.substring(0, 120) + '...' : property.description %>
+                        </p>
+                        <a class="btn btn-outline-primary w-100 mt-2" href="/properties/<%= property._id %>">View Details</a>
+                    </div>
+                </article>
+            </div>
+        <% } %>
+    </section>
+<% } else { %>
+    <%# Show a clear empty state when no listings match the filters. %>
+    <section class="empty-state text-center my-5 p-5 rounded">
+        <h2 class="h4">No matching properties</h2>
+        <p class="text-muted">Try adjusting your search or filters.</p>
+        <a class="btn btn-primary" href="/properties">Clear Filters</a>
+    </section>
+<% } %>

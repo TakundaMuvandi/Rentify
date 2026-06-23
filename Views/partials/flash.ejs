@@ -1,0 +1,28 @@
+<%# Render one-time session feedback and let Bootstrap dismiss each alert. %>
+<% if(success && success.length > 0) { %>
+    <%# Success message block. %>
+    <div class="alert flash-message flash-success alert-dismissible fade show" role="alert">
+        <div class="flash-content">
+            <span class="flash-icon" aria-hidden="true">✓</span>
+            <div>
+                <strong>Success</strong>
+                <p class="mb-0"><%= success %></p>
+            </div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+<% } %>
+
+<% if(error && error.length > 0) { %>
+    <%# Error message block. %>
+    <div class="alert flash-message flash-error alert-dismissible fade show" role="alert">
+        <div class="flash-content">
+            <span class="flash-icon" aria-hidden="true">!</span>
+            <div>
+                <strong>Something needs attention</strong>
+                <p class="mb-0"><%= error %></p>
+            </div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+<% } %>

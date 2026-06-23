@@ -1,0 +1,114 @@
+<% layout('layouts/boilerplate') %>
+     <%# Existing images can be removed while new images are appended. %>
+     <div class="row">
+     
+       <div class="col-6 offset-3">
+          <h3>Edit Property</h3>
+             <%# Submit updated listing fields and optional image changes. %>
+             <form action="/properties/<%= property._id %>?_method=PUT" method="POST" enctype="multipart/form-data" novalidate class="validated-form">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <%# Existing title field. %>
+        <div class="mb-3">
+            <label class="form-lable" for="title">Title</label>
+            <input class="form-control" type="text" id="title" name="property[title]" value="<%=property.title%>" required>
+            <div class="valid-feedback">
+                Looks good!
+            </div>
+        </div>
+        <%# Existing location field. %>
+        <div class="mb-3">
+            <label class="form-label" for="location">Location</label>
+            <input class="form-control" type="text" id="location" name="property[location]" value="<%=property.location%>" required>
+            <div class="valid-feedback">
+                Looks good!
+            </div>
+        </div>
+        <%# Current images can be kept or marked for removal. %>
+        <div class="mb-3">
+            <% const existingImages = property.images && property.images.length ? property.images : (property.image ? [{ url: property.image, filename: property.imagePublicId }] : []); %>
+            <% if (existingImages.length) { %>
+                <%# Render each current image with an optional remove checkbox. %>
+                <label class="form-label d-block">Current Images</label>
+                <div class="row g-3 mb-3">
+                    <% existingImages.forEach((image, index) => { %>
+                        <div class="col-6 col-md-4">
+                            <img class="property-edit-thumbnail rounded mb-2" src="<%= cloudinaryThumbnail(image, 320, 240) %>" alt="<%= property.title %> image <%= index + 1 %>">
+                            <% if (image.filename) { %>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="deleteImages[]" value="<%= image.filename %>" id="delete-image-<%= index %>">
+                                    <label class="form-check-label" for="delete-image-<%= index %>">Remove</label>
+                                </div>
+                            <% } %>
+                        </div>
+                    <% }) %>
+                </div>
+            <% } %>
+            <%# Allow more images to be appended to the listing. %>
+            <label class="form-label" for="images">Add Images</label>
+            <input class="form-control" type="file" id="images" name="images" accept="image/*" multiple>
+            <div class="form-text">A property can have up to 8 images total. Large photos are optimized before upload so they work on the live site.</div>
+            <div class="valid-feedback">
+                Looks good!
+            </div>
+        </div>
+        <%# Controlled property type selector. %>
+        <div class="mb-3">
+            <label class="form-label" for="propertyType">Property Type</label>
+            <select class="form-select" id="propertyType" name="property[propertyType]" required>
+                <% const selectedType = property.propertyType || 'Apartment'; %>
+                <%# Preserve the currently saved property type. %>
+                <% for (let type of ['Apartment', 'House', 'Studio', 'Condo', 'Room']) { %>
+                    <option value="<%= type %>" <%= selectedType === type ? 'selected' : '' %>><%= type %></option>
+                <% } %>
+            </select>
+            <div class="valid-feedback">
+                Looks good!
+            </div>
+        </div>
+        <%# Controlled availability status selector. %>
+        <div class="mb-3">
+            <label class="form-label" for="status">Availability Status</label>
+            <select class="form-select" id="status" name="property[status]" required>
+                <% const selectedStatus = property.status || (property.available === false ? 'Occupied' : 'Available'); %>
+                <%# Preserve the currently saved availability status. %>
+                <% for (let status of ['Available', 'Reserved', 'Occupied']) { %>
+                    <option value="<%= status %>" <%= selectedStatus === status ? 'selected' : '' %>><%= status %></option>
+                <% } %>
+            </select>
+            <div class="valid-feedback">
+                Looks good!
+            </div>
+        </div>
+        <%# Existing monthly price field. %>
+        <div class="mb-3">
+            <label class="form-label" for="price">Price</label>
+            <div class="input-group mb-3">
+            <span class="input-group-text">$</span>
+            <input type="text" class="form-control" id="price" name="property[price]" value="<%=property.price%>" required>
+            <span class="input-group-text">/month</span>
+            </div>
+            <div class="valid-feedback">
+                Looks good!     
+            </div>
+        </div>
+        <%# Existing description field. %>
+        <div class="mb-3">
+            <label class="form-label" for="description">Description</label>
+            <textarea class="form-control" id="description" name="property[description]" required><%=property.description%></textarea>
+            <div class="valid-feedback">
+                Looks good!
+            </div>
+        </div>
+
+         <%# Submit the edited listing. %>
+         <div class="mb-3">
+        <button type="submit" class="btn btn-outline-info">Update Property</button>
+        </div>
+    </form>
+    <%# Return to the property index without saving. %>
+    <div class="mb-3">
+        <a href="/properties" class="btn btn-outline-dark">Back to All Properties</a>
+    </div>
+
+       </div>
+   </div>

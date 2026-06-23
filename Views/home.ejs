@@ -1,0 +1,93 @@
+<% layout('layouts/boilerplate') %>
+
+<%# Introduce the product and preview the newest listings in a carousel. %>
+<section class="py-4 py-md-5">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-5">
+            <p class="text-uppercase text-muted fw-bold small mb-2">Rental listings made simple</p>
+            <h1 class="display-4 fw-bold">Find your next place with Rentify</h1>
+            <p class="lead text-muted">
+                Browse available rentals, compare details, and share reviews from one clean dashboard.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-primary btn-lg" href="/properties">Browse Properties</a>
+                <a class="btn btn-outline-secondary btn-lg" href="/properties/new">List a Property</a>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <% if (featuredProperties && featuredProperties.length) { %>
+                <%# Build the carousel when recent properties are available. %>
+                <div id="propertyPreviewCarousel" class="carousel slide shadow-sm rounded overflow-hidden" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        <%# Create one indicator button for each featured listing. %>
+                        <% featuredProperties.forEach((property, index) => { %>
+                            <button type="button" data-bs-target="#propertyPreviewCarousel" data-bs-slide-to="<%= index %>" class="<%= index === 0 ? 'active' : '' %>" aria-current="<%= index === 0 ? 'true' : 'false' %>" aria-label="Slide <%= index + 1 %>"></button>
+                        <% }) %>
+                    </div>
+
+                    <div class="carousel-inner">
+                        <%# Render each property preview as a carousel slide. %>
+                        <% featuredProperties.forEach((property, index) => { %>
+                            <% const coverSource = property.images && property.images.length ? property.images[0] : { url: property.image || '/images/house.jpg', filename: property.imagePublicId }; %>
+                            <% const coverImage = cloudinaryThumbnail(coverSource, 1200, 600); %>
+                            <div class="carousel-item <%= index === 0 ? 'active' : '' %>">
+                                <img src="<%= coverImage %>" class="d-block w-100" style="height: 420px; object-fit: cover;" alt="<%= property.title %>">
+                                <div class="carousel-caption text-start bg-dark bg-opacity-75 rounded p-3">
+                                    <h5 class="mb-1"><%= property.title %></h5>
+                                    <p class="mb-2"><%= property.location %> · $<%= property.price %>/month</p>
+                                    <a class="btn btn-light btn-sm" href="/properties/<%= property._id %>">View Property</a>
+                                </div>
+                            </div>
+                        <% }) %>
+                    </div>
+
+                    <button class="carousel-control-prev" type="button" data-bs-target="#propertyPreviewCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#propertyPreviewCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+            <% } else { %>
+                <%# Show a starter call to action before any properties exist. %>
+                <div class="border rounded p-5 text-center bg-light">
+                    <h2 class="h4">No properties yet</h2>
+                    <p class="text-muted mb-3">Create your first listing and it will appear here as a preview.</p>
+                    <a class="btn btn-primary" href="/properties/new">Create Property</a>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</section>
+
+<%# Repeat the first three featured listings as quick-access cards. %>
+<% if (featuredProperties && featuredProperties.length) { %>
+    <section class="pb-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h4 mb-0">Featured Properties</h2>
+            <a class="btn btn-outline-dark btn-sm" href="/properties">See All</a>
+        </div>
+
+        <div class="row g-3">
+            <%# Show compact cards for the first three featured listings. %>
+            <% featuredProperties.slice(0, 3).forEach(property => { %>
+                <% const coverSource = property.images && property.images.length ? property.images[0] : { url: property.image || '/images/house.jpg', filename: property.imagePublicId }; %>
+                <% const coverImage = cloudinaryThumbnail(coverSource, 520, 360); %>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="<%= coverImage %>" class="card-img-top" style="height: 180px; object-fit: cover;" alt="<%= property.title %>">
+                        <div class="card-body">
+                            <h3 class="h5 card-title"><%= property.title %></h3>
+                            <p class="card-text text-muted mb-2"><%= property.location %></p>
+                            <p class="card-text fw-bold">$<%= property.price %>/month</p>
+                            <a class="btn btn-outline-primary btn-sm" href="/properties/<%= property._id %>">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </section>
+<% } %>

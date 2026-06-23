@@ -1,0 +1,84 @@
+<% layout('layouts/boilerplate') %>
+
+<%# Passport expects flat username and password fields on the login request. %>
+<section class="auth-page py-4 py-md-5">
+    <div class="auth-card">
+        <%# Marketing panel explains why users should sign in. %>
+        <div class="auth-promo auth-promo-login">
+            <div class="auth-promo-content">
+                <a class="auth-brand" href="/">Rentify</a>
+                <span class="auth-eyebrow">Welcome back</span>
+                <h1>Pick up where you left off.</h1>
+                <p>Sign in to manage your properties, viewing requests, and reviews in one place.</p>
+                <div class="auth-benefits">
+                    <div class="auth-benefit">
+                        <span class="auth-benefit-icon" aria-hidden="true">&#10003;</span>
+                        <span>Manage your rental listings</span>
+                    </div>
+                    <div class="auth-benefit">
+                        <span class="auth-benefit-icon" aria-hidden="true">&#10003;</span>
+                        <span>Track viewing requests</span>
+                    </div>
+                    <div class="auth-benefit">
+                        <span class="auth-benefit-icon" aria-hidden="true">&#10003;</span>
+                        <span>Connect with tenants and landlords</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <%# Login form submits credentials directly to Passport. %>
+        <div class="auth-form-panel">
+            <div class="auth-form-wrap">
+                <span class="auth-eyebrow text-primary">Account access</span>
+                <h2 class="auth-title">Sign in to Rentify</h2>
+                <p class="auth-subtitle">Enter your account details below.</p>
+
+                <form action="/login" method="POST" novalidate class="validated-form auth-form">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <%# Username field. %>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold" for="username">Username</label>
+                        <input
+                            class="form-control auth-input"
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            autofocus
+                            required>
+                        <div class="invalid-feedback">Please enter your username.</div>
+                    </div>
+
+                    <%# Password field. %>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <label class="form-label fw-semibold" for="password">Password</label>
+                            <span class="auth-field-hint">Keep it private</span>
+                        </div>
+                        <input
+                            class="form-control auth-input"
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+                        <div class="invalid-feedback">Please enter your password.</div>
+                    </div>
+
+                    <%# Submit credentials for authentication. %>
+                    <button class="btn btn-primary auth-submit" type="submit">Sign In</button>
+                </form>
+
+                <%# Navigation links for registration and returning home. %>
+                <p class="auth-switch">
+                    New to Rentify?
+                    <a href="/register">Create an account</a>
+                </p>
+                <a class="auth-back-link" href="/">&larr; Back to home</a>
+            </div>
+        </div>
+    </div>
+</section>

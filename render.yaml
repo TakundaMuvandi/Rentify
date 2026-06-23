@@ -1,0 +1,27 @@
+# Render deployment definition for the Rentify web service.
+services:
+  - type: web
+    name: rentify
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      # Non-secret runtime values can be committed with the service definition.
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_STORE
+        value: mongo
+      - key: PORT
+        value: 10000
+      - key: MONGODB_URI
+        # Secret values are entered in Render rather than stored in the repository.
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_KEY
+        sync: false
+      - key: CLOUDINARY_SECRET
+        sync: false

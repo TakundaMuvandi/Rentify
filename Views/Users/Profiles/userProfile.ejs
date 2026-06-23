@@ -1,0 +1,173 @@
+<% layout('layouts/boilerplate') %>
+
+<%# Account summary and listings owned by the signed-in user. %>
+<section class="profile-header my-4 p-4 p-md-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+        <div>
+            <p class="text-uppercase fw-bold text-primary small mb-2">Account</p>
+            <h1 class="display-6 fw-bold mb-1"><%= currentUser.username %></h1>
+            <p class="text-muted mb-0"><%= currentUser.email %></p>
+        </div>
+        <a class="btn btn-primary" href="/properties/new">Add Property</a>
+    </div>
+</section>
+
+<%# Display viewing activity from both the tenant and landlord perspectives. %>
+<section class="row g-4 mb-5">
+    <div class="col-lg-4">
+        <div class="show-panel p-4 h-100">
+            <p class="text-uppercase fw-bold text-primary small mb-2">Summary</p>
+            <div class="show-detail-row">
+                <span class="text-muted">Listings</span>
+                <strong><%= properties.length %></strong>
+            </div>
+            <div class="show-detail-row">
+                <span class="text-muted">Reviews written</span>
+                <strong><%= reviews.length %></strong>
+            </div>
+            <div class="show-detail-row">
+                <span class="text-muted">Viewing requests</span>
+                <strong><%= tenantRequests.length %></strong>
+            </div>
+            <div class="show-detail-row">
+                <span class="text-muted">Landlord requests</span>
+                <strong><%= landlordRequests.length %></strong>
+            </div>
+            <div class="show-detail-row">
+                <span class="text-muted">Role</span>
+                <strong><%= currentUser.isAdmin ? 'Admin' : 'Member' %></strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <%# List properties owned by this user with quick edit and image upload actions. %>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h2 class="h4 fw-bold mb-0">Your Properties</h2>
+            <a class="btn btn-outline-primary btn-sm" href="/properties/new">Create Listing</a>
+        </div>
+
+        <% if (properties.length) { %>
+            <div class="row row-cols-1 row-cols-md-2 g-3">
+                <%# Render each owned property card. %>
+                <% for (let property of properties) { %>
+                    <% const coverSource = property.images && property.images.length ? property.images[0] : { url: property.image || '/images/house.jpg', filename: property.imagePublicId }; %>
+                    <% const coverImage = cloudinaryThumbnail(coverSource, 640, 460); %>
+                    <div class="col">
+                        <article class="card property-card h-100 border-0 shadow-sm">
+                            <a class="property-image-link" href="/properties/<%= property._id %>">
+                                <img class="card-img-top property-card-image" src="<%= coverImage %>" alt="<%= property.title %>">
+                            </a>
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between gap-3 mb-2">
+                                    <h3 class="h5 card-title mb-0"><%= property.title %></h3>
+                                    <span class="badge bg-light text-dark property-price">$<%= property.price %>/mo</span>
+                                </div>
+                                <p class="text-muted small mb-3"><%= property.location %></p>
+                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                    <span class="badge bg-light text-dark property-meta"><%= property.propertyType || 'Apartment' %></span>
+                                    <span class="badge <%= (property.status || (property.available === false ? 'Occupied' : 'Available')) === 'Available' ? 'bg-success' : 'bg-secondary' %>">
+                                        <%= property.status || (property.available === false ? 'Occupied' : 'Available') %>
+                                    </span>
+                                </div>
+                                <div class="d-flex gap-2 mt-auto">
+                                    <a class="btn btn-outline-primary btn-sm" href="/properties/<%= property._id %>">View</a>
+                                    <a class="btn btn-primary btn-sm" href="/properties/<%= property._id %>/edit">Edit</a>
+                                </div>
+                                <form class="mt-3" action="/properties/<%= property._id %>/images?returnTo=profile" method="POST" enctype="multipart/form-data">
+                                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                    <label class="form-label small fw-bold" for="images-<%= property._id %>">Add images</label>
+                                    <div class="input-group input-group-sm">
+                                        <input class="form-control" type="file" id="images-<%= property._id %>" name="images" accept="image/*" multiple required>
+                                        <button class="btn btn-outline-primary" type="submit">Upload</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </article>
+                    </div>
+                <% } %>
+            </div>
+        <% } else { %>
+            <%# Encourage first-time landlords to create a listing. %>
+            <div class="show-panel p-4 text-center">
+                <h3 class="h5">No properties yet</h3>
+                <p class="text-muted">Listings you create will appear here.</p>
+                <a class="btn btn-primary" href="/properties/new">Create Property</a>
+            </div>
+        <% } %>
+    </div>
+</section>
+
+<section class="row g-4 mb-5">
+    <div class="col-lg-6">
+        <%# Show viewing requests this user sent as a tenant. %>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h4 fw-bold mb-0">Requests You Sent</h2>
+            <span class="badge bg-light text-dark property-price"><%= tenantRequests.length %></span>
+        </div>
+        <% if (tenantRequests.length) { %>
+            <div class="d-grid gap-3">
+                <%# Render each tenant-side request summary. %>
+                <% for (let request of tenantRequests) { %>
+                    <article class="show-panel p-3">
+                        <div class="d-flex justify-content-between gap-3">
+                            <strong><%= request.property ? request.property.title : 'Deleted property' %></strong>
+                            <span class="badge bg-secondary"><%= request.status %></span>
+                        </div>
+                        <p class="small text-muted mb-2">
+                            Preferred date: <%= request.requestedDate.toDateString() %>
+                        </p>
+                        <p class="mb-0 text-secondary"><%= request.message %></p>
+                    </article>
+                <% } %>
+            </div>
+        <% } else { %>
+            <%# Show an empty state before the user sends a viewing request. %>
+            <div class="show-panel p-4 text-center">
+                <h3 class="h5">No viewing requests sent</h3>
+                <p class="text-muted mb-0">Requests you send from property pages will appear here.</p>
+            </div>
+        <% } %>
+    </div>
+
+    <div class="col-lg-6">
+        <%# Show requests received for this user's listings. %>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h4 fw-bold mb-0">Requests for Your Listings</h2>
+            <span class="badge bg-light text-dark property-price"><%= landlordRequests.length %></span>
+        </div>
+        <% if (landlordRequests.length) { %>
+            <div class="d-grid gap-3">
+                <%# Render each landlord-side request with a status update form. %>
+                <% for (let request of landlordRequests) { %>
+                    <article class="show-panel p-3">
+                        <div class="d-flex justify-content-between gap-3">
+                            <strong><%= request.property ? request.property.title : 'Deleted property' %></strong>
+                            <span class="badge bg-secondary"><%= request.status %></span>
+                        </div>
+                        <p class="small text-muted mb-2">
+                            Tenant: <%= request.tenant ? request.tenant.username : 'Unknown' %> |
+                            Preferred date: <%= request.requestedDate.toDateString() %>
+                        </p>
+                        <p class="text-secondary"><%= request.message %></p>
+                        <form action="/requests/<%= request._id %>?_method=PUT" method="POST" class="d-flex flex-wrap gap-2">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                            <select class="form-select form-select-sm request-status-select" name="request[status]">
+                                <% for (let status of ['Approved', 'Rejected', 'Completed']) { %>
+                                    <option value="<%= status %>" <%= request.status === status ? 'selected' : '' %>><%= status %></option>
+                                <% } %>
+                            </select>
+                            <button class="btn btn-primary btn-sm" type="submit">Update</button>
+                        </form>
+                    </article>
+                <% } %>
+            </div>
+        <% } else { %>
+            <%# Show an empty state before tenants request viewings. %>
+            <div class="show-panel p-4 text-center">
+                <h3 class="h5">No landlord requests yet</h3>
+                <p class="text-muted mb-0">Tenant viewing requests for your listings will appear here.</p>
+            </div>
+        <% } %>
+    </div>
+</section>

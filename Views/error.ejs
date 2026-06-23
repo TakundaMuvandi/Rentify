@@ -1,0 +1,12 @@
+<% layout('layouts/boilerplate') %>
+<%# Display the error passed by the global Express error handler. %>
+<div class="row">
+    <div class="col-6 offset-3 mt-2">
+        <div class="alert alert-danger" role="alert">
+         <h4 class="alert-heading"><%=err.message%></h4>
+        <p> <%=err.stack%> </p>
+       <hr>
+    <p class="mb-0">Something went wrong!</p>
+     </div>
+    </div>
+</div>

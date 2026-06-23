@@ -1,0 +1,97 @@
+<% layout('layouts/boilerplate') %>
+
+<%# Protected administration overview and record totals. %>
+<section class="profile-header my-4 p-4 p-md-5">
+    <p class="text-uppercase fw-bold text-primary small mb-2">Admin Control Panel</p>
+    <h1 class="display-6 fw-bold mb-2">Rentify Administration</h1>
+    <p class="lead text-muted mb-0">Monitor users, listings, reviews, and viewing requests from one protected workspace.</p>
+</section>
+
+<section class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3 mb-5">
+    <%# Display top-level counts for each admin-managed collection. %>
+    <div class="col">
+        <div class="show-panel p-4">
+            <p class="text-muted mb-1">Users</p>
+            <strong class="display-6"><%= users.length %></strong>
+        </div>
+    </div>
+    <div class="col">
+        <div class="show-panel p-4">
+            <p class="text-muted mb-1">Properties</p>
+            <strong class="display-6"><%= properties.length %></strong>
+        </div>
+    </div>
+    <div class="col">
+        <div class="show-panel p-4">
+            <p class="text-muted mb-1">Reviews</p>
+            <strong class="display-6"><%= reviews.length %></strong>
+        </div>
+    </div>
+    <div class="col">
+        <div class="show-panel p-4">
+            <p class="text-muted mb-1">Viewing Requests</p>
+            <strong class="display-6"><%= viewingRequests.length %></strong>
+        </div>
+    </div>
+</section>
+
+<%# Limit tables to recent records so the first dashboard version stays compact. %>
+<section class="show-panel p-4 mb-4">
+    <h2 class="h4 fw-bold mb-3">Recent Properties</h2>
+    <div class="table-responsive">
+        <%# Show the latest property records with owner and availability details. %>
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Property</th>
+                    <th>Owner</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <%# Limit the table to the newest ten properties. %>
+                <% for (let property of properties.slice(0, 10)) { %>
+                    <tr>
+                        <td><a href="/properties/<%= property._id %>"><%= property.title %></a></td>
+                        <td><%= property.owner ? property.owner.username : 'Unassigned' %></td>
+                        <td><%= property.propertyType || 'Apartment' %></td>
+                        <td><%= property.status || (property.available === false ? 'Occupied' : 'Available') %></td>
+                        <td>$<%= property.price %>/mo</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="show-panel p-4 mb-5">
+    <h2 class="h4 fw-bold mb-3">Viewing Requests</h2>
+    <div class="table-responsive">
+        <%# Show recent viewing requests across tenants and landlords. %>
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Property</th>
+                    <th>Tenant</th>
+                    <th>Landlord</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <%# Limit the table to the newest fifteen requests. %>
+                <% for (let request of viewingRequests.slice(0, 15)) { %>
+                    <tr>
+                        <td><%= request.property ? request.property.title : 'Deleted property' %></td>
+                        <td><%= request.tenant ? request.tenant.username : 'Unknown' %></td>
+                        <td><%= request.landlord ? request.landlord.username : 'Unknown' %></td>
+                        <td><%= request.requestedDate.toDateString() %></td>
+                        <td><%= request.status %></td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</section>

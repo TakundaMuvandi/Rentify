@@ -1,0 +1,15 @@
+# Dependencies and local environment secrets are generated per machine.
+node_modules/
+.env
+.vscode
+.vercel
+.vercelignore
+.env.*
+!.env.example
+npm-debug.log*
+
+# User uploads and rendered document previews are runtime artifacts.
+public/uploads/
+docs/rentify_design_pdf_preview/
+
+.vercel
